@@ -5,8 +5,10 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "live-server --port=3000 --open=.",
-    "server": "live-server dist --port=4000 --open=."
+    "start": "concurrently \"npm run watch\" \"npm run server\"",
+    "server": "live-server dist --port=4000 --open=.",
+    "compile": "tsc",
+    "watch": "tsc --watch"
   },
   "author": "",
   "license": "ISC",
